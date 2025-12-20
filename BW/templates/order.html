@@ -1,0 +1,26 @@
+{% extends 'basics.html' %}
+
+<form method="post">
+
+    <input type="hidden" value="{{ bike_info.id }}" name="pridumal">
+    <button class="buy-button" type="submit">Купити</button>
+    
+</form>
+
+{{ cart }}
+
+{% block content %}
+
+<div class="order_card">    
+    Phone number:<p><input type="text"></p>
+    Email: <p><input type="email"></p>
+    Card Number: <p><input type="text"></p>
+    <input type="checkbox"> I {{ user.name }} agree to buy this by rights of 
+    <a href="{% url 'about_page' %}">Bike Web service </a><p></p>
+
+    <button type="submit"><a href="{% url 'order_end_page' %}">Submit</a></button>
+</div>
+
+
+
+   {% endblock %}
