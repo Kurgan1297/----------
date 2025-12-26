@@ -33,7 +33,7 @@ class ShopView(View):
         else:
             all_bikes = Bikes.objects.filter(bike_type=bike_type)
 
-        bikes_p = paginator.Paginator(all_bikes, 9)
+        bikes_p = paginator.Paginator(all_bikes, 6)
         page_now = request.GET.get("page")
         page_bikes = bikes_p.get_page(page_now)
 
@@ -51,6 +51,7 @@ class DescitptionView(View):
     def get(self, request, bikeid):
 
         bike_info = Bikes.objects.get(id=bikeid)    
+        # add_review(request.user, review_description)
 
         return render(request, "bike_page.html", context={"bike_info":bike_info})
 
@@ -67,11 +68,19 @@ class OrderView(View):
         return render(request, "order.html", context={"cart": raspakovka})
 
     def post(self, request):
-        pass
+        phone_number = request.POST.get("phone")
+        card_number = request.POST.get("card")
+        email = request.POST.get("email")
+        User_Agreement = bool(request.POST.get("agreement"))
+
+        if not User_Agreement:
+            return redirect("main_store_page")
+        
+        return redirect("order_end_page")
 
 class OrderEndView(View):
     def get(self, request):
-        pass
+        return render(request, 'order_end.html')
     
     def post(self, request):
         pass

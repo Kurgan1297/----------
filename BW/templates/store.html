@@ -1,4 +1,5 @@
 {% extends 'basics.html' %}
+{% load static %}
 
 
 {% block content %}
@@ -19,10 +20,11 @@
                     {{ bike.description }}
                 </span>
             </p>
+            <p><img src="{{ bike.image_path.image.url }}"></p>   
             <p class="bike-photo">{{ bike.amount }}</p>
             <p class="bike-price">Price: {{ bike.price }}</p>
             <p class="bike-amount">Amount: {{ bike.bike_amount }}</p>
-            <button type="submit" class="buy-button"><a href="{% url 'bike_page' bike.id %}" class="bike-link">Buy</a></button>
+            <button type="submit" class="buy-button"><a href="{% url 'bike_page' bike.id %}" class="bike-link">View</a></button>
         </div>
     {% endfor %}
 </div>
@@ -48,7 +50,7 @@
 
 <h2><i>Велосипеди з результату {filter}</i></h2> -->
 
-<!-- 
+/<!-- 
 {% for bike in all_bikes %}
     <div>
         <p>{{ bike.name }}</p>

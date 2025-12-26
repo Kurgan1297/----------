@@ -10,16 +10,20 @@
 {{ cart }}
 
 {% block content %}
+<form method='POST'>
+    
+    {% csrf_token %}
 
-<div class="order_card">    
-    Phone number:<p><input type="text"></p>
-    Email: <p><input type="email"></p>
-    Card Number: <p><input type="text"></p>
-    <input type="checkbox"> I {{ user.name }} agree to buy this by rights of 
-    <a href="{% url 'about_page' %}">Bike Web service </a><p></p>
+    <div class="order_card">    
+        Phone number:<p><input type="text" name="phone"></p>
+        Email: <p><input type="email" name="email"></p>
+        Card Number: <p><input type="text" name="card"></p>
+        <input type="checkbox" value="True" name="agreement"> I {{ user.name }} agree to buy this by rights of 
+        <a href="{% url 'about_page' %}">Bike Web service </a><p></p>
 
-    <button type="submit"><a href="{% url 'order_end_page' %}">Submit</a></button>
-</div>
+        <button type="submit">Submit</button>
+    </div>
+</form>
 
 
 

@@ -1,3 +1,52 @@
+import BW.models as models
+from BW.models import Reviews, Orders
+
+
+#                                             , date
+def add_review(author, review_description):
+    new_review = models.Reviews(
+        author = author,
+        review_description = review_description
+        # date = date
+
+    )
+    new_review.save()
+
+    return new_review
+
+def get_all_reviews_from_current_bike(bike):
+    return models.Reviews.objects.filter(product_review=bike)
+
+
+
+
+# def create_Order(User, date):
+#     new_order = models.Orders(
+
+#     )
+#     new_order.save()
+
+#     return new_order
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+# def get_review():
+#     return models.Reviews.objects.get(id=Reviews.id)
+
+
+
+
 # import BW.models as models
 
 # def something(based_off_of_lines_in_model):

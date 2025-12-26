@@ -25,7 +25,7 @@ footer{
 
 .grid-page {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     margin: 35px;
 }
 
@@ -201,7 +201,7 @@ nav {
 
 .bike-link {
     text-decoration: none;
-    color: rgba(0, 255, 60, 0.742);
+    color: rgba(0, 255, 60, 0.911);
     font-weight: 520;
     font-size: 24px;
     margin-right: 16px;

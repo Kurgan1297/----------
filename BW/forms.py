@@ -23,4 +23,3 @@ class BikeInformationForm(Form):
 
 class OrderForm(Form):
     pass
-    #как мне это сделать

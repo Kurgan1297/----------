@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.contrib.auth.models import User
 
 class Bikes(models.Model):
     bike_types = [
@@ -12,18 +12,32 @@ class Bikes(models.Model):
 
     bike_type = models.IntegerField(choices=bike_types, default=4)
     
-    # image_path = models.CharField(max_length=256, default="default.jpg")
+    image_path = models.ImageField(upload_to="images")
     name = models.CharField(max_length=25)
     description = models.TextField(max_length=1024)
-    price = models.IntegerField(max_length=6, default=None)
+    price = models.IntegerField(default=None)
     is_there_any = models.BooleanField(default=False)
     bike_amount = models.IntegerField()
 
 class Orders(models.Model):
+    # spisok_baikov=??
     pass
 
 class Reviews(models.Model):
-    pass
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
+    review_descripton = models.TextField(max_length=1366)
+    product_review = models.ForeignKey(Bikes, on_delete=models.CASCADE)
+    # date = models.DateField()
+
+
+
+
+
+
+
+
+
+
 
 
 
